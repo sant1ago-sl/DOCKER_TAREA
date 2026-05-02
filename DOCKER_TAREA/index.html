@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Docker Swarm Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    width: 220px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.status {
+    margin-top: 10px;
+    padding: 5px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.running {
+    background: #16a34a;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚀 Docker Swarm Cluster</h1>
+<p>Estado de los servicios</p>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Frontend</h2>
+        <p>Nginx</p>
+        <div class="status running">Running</div>
+    </div>
+
+    <div class="card">
+        <h2>Backend</h2>
+        <p>Node.js</p>
+        <div class="status running">Running</div>
+    </div>
+
+    <div class="card">
+        <h2>Database</h2>
+        <p>MySQL</p>
+        <div class="status running">Running</div>
+    </div>
+
+    <div class="card">
+        <h2>Cache</h2>
+        <p>Redis</p>
+        <div class="status running">Running</div>
+    </div>
+
+</div>
+
+<script>
+console.log("Dashboard cargado correctamente");
+</script>
+
+</body>
+</html>

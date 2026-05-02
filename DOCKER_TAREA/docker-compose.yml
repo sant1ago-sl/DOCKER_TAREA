@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+
+  frontend:
+    image: mi_frontend:1.0
+    ports:
+      - "8080:80"
+    deploy:
+      replicas: 3
+      placement:
+        constraints:
+          - node.role == manager
+    networks:
+      - app-network
+
+  backend:
+    image: node:18
+    command: ["sh", "-c", "while true; do echo 'Backend OK'; sleep 5; done"]
+    deploy:
+      replicas: 2
+    networks:
+      - app-network
+
+  database:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ejemplo
+    deploy:
+      replicas: 1
+    networks:
+      - app-network
+
+  cache:
+    image: redis:alpine
+    deploy:
+      replicas: 1
+    networks:
+      - app-network
+
+  visualizer:
+    image: dockersamples/visualizer
+    ports:
+      - "8081:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
+    networks:
+      - app-network
+
+networks:
+  app-network:
